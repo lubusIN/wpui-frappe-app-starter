@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "include": [
+    "/frappe-api/*"
+  ],
+  "exclude": [
+    "/assets/*"
+  ]
+}

@@ -1,5 +1,10 @@
-# Cloudflare Pages SPA Routing Configuration
-# This file is copied to dist/_redirects during build to ensure deep links and browser refreshes fall back to index.html on Cloudflare Pages.
-# Note: Cloudflare Pages Functions (functions/) automatically take precedence over _redirects for /frappe-api/* proxying.
+# Cloudflare Pages SPA Routing & Asset Passthrough Configuration
+# Ensure static assets in /assets/ and root assets are served with status 200 without being caught by the SPA fallback rule.
 
-/*  /  200
+/assets/*  /assets/:splat  200
+/*.js      /:splat.js      200
+/*.css     /:splat.css     200
+/*.ico     /:splat.ico     200
+/*.svg     /:splat.svg     200
+/*.png     /:splat.png     200
+/*         /               200
