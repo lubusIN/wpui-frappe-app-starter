@@ -1,0 +1,5 @@
+# Cloudflare Pages SPA Routing Configuration
+# This file is copied to dist/_redirects during build to ensure deep links and browser refreshes fall back to index.html on Cloudflare Pages.
+# Note: Cloudflare Pages Functions (functions/) automatically take precedence over _redirects for /frappe-api/* proxying.
+
+/*  /index.html  200

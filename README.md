@@ -114,6 +114,24 @@ The sample app requests at most 100 records per DocType and then applies DataVie
 
 The Vite proxy exists only during local development. A production WordPress integration should proxy Frappe requests through a same-origin, authenticated WordPress REST endpoint and keep Frappe API secrets on the server. The datastore's injectable `request` function supports that arrangement.
 
+## Cloudflare Pages live demo deployment
+
+To host a standalone live demo of this app on [Cloudflare Pages](https://pages.cloudflare.com/), the repository includes two pre-configured deployment files:
+
+- [`public/_redirects`](./public/_redirects): Copied to `dist/_redirects` during `npm run build`. This ensures SPA routing fallback (`/* /index.html 200`) so direct page visits and browser refreshes do not return `404 Not Found`.
+- [`functions/frappe-api/[[path]].ts`](./functions/frappe-api/[[path]].ts): A Cloudflare Pages Function edge proxy that automatically deploys on Cloudflare V8 Workers. Because the local `vite dev` proxy is not available when serving static production files, this edge function intercepts any `/frappe-api/*` requests, reads the `X-Frappe-Site-URL` origin header (or `FRAPPE_TARGET` environment variable), proxies the API request directly to the target Frappe server without CORS restrictions, and rewrites session `Set-Cookie` headers for your Cloudflare domain (`*.pages.dev`).
+
+### Cloudflare Pages Setup Steps
+
+1. In the **Cloudflare Dashboard**, navigate to **Workers & Pages** -> **Create application** -> **Pages** -> **Connect to Git**.
+2. Select your repository and configure the build settings for `wpui-frappe-app-starter`:
+   - **Framework preset**: `Vite`
+   - **Root directory**: `wpui-frappe-app-starter`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+3. *(Optional)* In **Environment variables**, set `FRAPPE_TARGET` to your default fallback Frappe CRM origin (e.g., `https://demo-crm.example.com`).
+4. Select **Save and Deploy**. Once live, `functions/frappe-api/[[path]].ts` will handle all Frappe API communication securely at the edge.
+
 ## Troubleshooting
 
 ### “PermissionError” or “Insufficient Permission”
