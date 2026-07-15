@@ -118,7 +118,7 @@ The Vite proxy exists only during local development. A production WordPress inte
 
 To host a standalone live demo of this app on [Cloudflare Pages](https://pages.cloudflare.com/), the repository includes two pre-configured deployment files:
 
-- [`public/_redirects`](./public/_redirects): Copied to `dist/_redirects` during `npm run build`. This ensures SPA routing fallback (`/* /index.html 200`) so direct page visits and browser refreshes do not return `404 Not Found`.
+- [`public/_redirects`](./public/_redirects): Copied to `dist/_redirects` during `npm run build`. This ensures SPA routing fallback (`/* / 200`) so direct page visits and browser refreshes do not return `404 Not Found`.
 - [`functions/frappe-api/[[path]].ts`](./functions/frappe-api/[[path]].ts): A Cloudflare Pages Function edge proxy that automatically deploys on Cloudflare V8 Workers. Because the local `vite dev` proxy is not available when serving static production files, this edge function intercepts any `/frappe-api/*` requests, reads the `X-Frappe-Site-URL` origin header (or `FRAPPE_TARGET` environment variable), proxies the API request directly to the target Frappe server without CORS restrictions, and rewrites session `Set-Cookie` headers for your Cloudflare domain (`*.pages.dev`).
 
 ### Cloudflare Pages Setup Steps
