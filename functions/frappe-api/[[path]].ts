@@ -35,13 +35,49 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 	const targetPath = url.pathname.replace(/^\/frappe-api/, '') + url.search;
 	const targetUrl = new URL(targetPath, frappeTarget);
 
+	// If target is localhost/loopback on a public cloud deployment, return a mock "Guest" status immediately
+	// so the frontend transitions directly to the ConnectionScreen without throwing 403 / network errors.
+	if (/^(frappe\.localhost|localhost|127\.0\.0\.1|::1)(:[0-9]+)?$/i.test(targetUrl.host)) {
+		if (url.pathname.includes('get_logged_user')) {
+			return new Response(JSON.stringify({ message: 'Guest' }), {
+				status: 200,
+				headers: { 'Content-Type': 'application/json' },
+			});
+		}
+		return new Response(
+			JSON.stringify({
+				exc_type: 'LocalhostNotAccessible',
+				message: 'Cannot proxy to localhost from a cloud deployment. Please enter a publicly accessible HTTPS Frappe URL.',
+			}),
+			{
+				status: 400,
+				headers: { 'Content-Type': 'application/json' },
+			}
+		);
+	}
+
 	// 3. Prepare headers for the proxied request
-	const proxiedHeaders = new Headers(request.headers);
-	proxiedHeaders.delete('x-frappe-site-url');
-	proxiedHeaders.set('Host', targetUrl.host);
-	// Remove Origin and Referer pointing to Cloudflare Pages so Frappe doesn't block CSRF/CORS checks
-	proxiedHeaders.delete('Origin');
-	proxiedHeaders.delete('Referer');
+	const proxiedHeaders = new Headers();
+	for (const [key, value] of request.headers.entries()) {
+		const lower = key.toLowerCase();
+		// Skip Cloudflare internal headers, Host, Origin, Referer, and x-frappe-site-url
+		// Setting Host manually inside Workers fetch() or forwarding cf-* headers triggers 403 Forbidden / WAF blocks.
+		if (
+			lower.startsWith('cf-') ||
+			lower.startsWith('x-forwarded-') ||
+			lower === 'cdn-loop' ||
+			lower === 'host' ||
+			lower === 'origin' ||
+			lower === 'referer' ||
+			lower === 'x-frappe-site-url'
+		) {
+			continue;
+		}
+		proxiedHeaders.set(key, value);
+	}
+	if (!proxiedHeaders.has('x-requested-with')) {
+		proxiedHeaders.set('X-Requested-With', 'XMLHttpRequest');
+	}
 
 	// 4. Forward request to Frappe
 	const proxiedRequest = new Request(targetUrl.toString(), {
