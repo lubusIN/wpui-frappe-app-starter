@@ -1,3 +1,7 @@
+<p align="center"><img width="180" src=".github/assets/logo.svg"></p>
+
+<img src=".github/assets/banner.png" />
+
 # WPUI Frappe App Starter
 
 This standalone React app starter / template demonstrates `@lubusin/wp-frappe-data-store` in a WordPress/FSE-style application shell. It uses WordPress [`DataViews`](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-dataviews/) for resource lists and `DataForm` for record editing. It connects to Frappe CRM and can browse, search, filter, create, edit, bulk-select, and delete its core records. The sample app editor form is metadata-driven and can render labels, types, descriptions, and placeholders from the target DocType metadata.
@@ -163,3 +167,23 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Support
+
+For issues and feature requests, please use the GitHub issue tracker.
+
+## Meet Your Artisans
+
+[LUBUS](https://lubus.in/?utm_source=github&utm_medium=open-source&utm_campaign=wpui-frappe-app-starter) is a web design agency based in Mumbai.
+
+<a href="https://cal.com/lubus">
+<img src="https://raw.githubusercontent.com/lubusIN/.github/refs/heads/main/profile/banner.png" />
+</a>
+
+## License
+
+WPUI Frappe App Starter is open-sourced licensed under the [MIT License](LICENSE).
