@@ -64,7 +64,7 @@ For issues and feature requests, please use the GitHub issue tracker.
 
 [LUBUS](https://lubus.in/?utm_source=github&utm_medium=open-source&utm_campaign=wpui-frappe-app-starter) is a web design agency based in Mumbai.
 
-<a href="https://cal.com/lubus">
+<a href="https://book.lubus.in/">
 <img src="https://raw.githubusercontent.com/lubusIN/.github/refs/heads/main/profile/banner.png" />
 </a>
 
